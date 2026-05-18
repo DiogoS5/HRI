@@ -1,0 +1,48 @@
+import os
+from pathlib import Path
+
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+ASSETS_DIR = ROOT_DIR / "assets"
+LOGS_DIR = ROOT_DIR / "logs"
+MODELS_DIR = ROOT_DIR / "models"
+
+TRASH_CNN_INPUT_SIZE = int(os.environ.get("TRASH_CNN_INPUT_SIZE", "160"))
+_default_model = MODELS_DIR / "trash_cnn.keras"
+_default_label_map = MODELS_DIR / "trash_label_map.json"
+TRASH_CNN_MODEL_PATH = Path(os.environ.get("TRASH_CNN_MODEL_PATH", str(_default_model)))
+TRASH_CNN_LABEL_MAP_PATH = Path(os.environ.get("TRASH_CNN_LABEL_MAP_PATH", str(_default_label_map)))
+
+WINDOW_WIDTH = 1000
+WINDOW_HEIGHT = 800
+WINDOW_TITLE = "Recycling Game"
+FPS = 60
+
+BACKGROUND_COLOR = (255, 255, 255)
+CONVEYOR_COLOR = (50,50,50)
+TEXT_COLOR = (0, 0, 0)
+
+CONVEYOR_Y = 0
+CONVEYOR_HEIGHT = WINDOW_HEIGHT
+CONVEYOR_X = (WINDOW_WIDTH // 2) - 80
+CONVEYOR_WIDTH = 190
+TRASH_SPEED_PX_S = 130
+TRASH_SIZE = 140
+
+HAND_SPEED = 440
+HAND_SIZE = (74, 74)
+HAND_PICKUP_RADIUS = 120
+
+BIN_WIDTH = 150
+BIN_HEIGHT = 150
+BIN_GAP = 15
+
+TRAINING_ITEMS = 10
+TEST_ITEMS = 20
+
+TRAINING_INTERVAL_START_S = 5.0
+TRAINING_INTERVAL_END_S = 4.0
+TEST_INTERVAL_START_S = 5.0
+TEST_INTERVAL_END_S = 3.0
+
+SESSION_DURATION_SECONDS = 180
