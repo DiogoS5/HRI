@@ -1,0 +1,13 @@
+{
+  "class_names": [
+    "plastic",
+    "metal",
+    "glass",
+    "biological",
+    "battery",
+    "paper",
+    "cardboard",
+    "clothes"
+  ],
+  "input_size": 160
+}
